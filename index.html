@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sitio oficial de la Universidad Nacional de Loja. Información sobre la comunidad, investigación y servicios." />
+  <title>Universidad Nacional de Loja</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <a class="header-logo header-logo-left" href="index.html">
+        <img src="img/logo unl.png" alt="Logo de la Universidad Nacional de Loja" />
+      </a>
+      <div class="header-title">
+        <h1>Cuentos de nuestra comunidad</h1>
+        <h2>Carrera de Pedagogía de las Ciencias Experimentales Informática</h2>
+      </div>
+      <a class="header-logo header-logo-right" href="#">
+        <img src="img/logo Cristo Salvador.png" alt="Logo de Cristo Salvador" />
+      </a>
+    </div>
+  </header>
+
+  <section class="menu-section">
+    <nav aria-label="Menú principal" class="menu">
+      <a href="index.html">Inicio</a>
+      <a href="nuestra_comunidad.html">Nuestra Comunidad</a>
+      <a href="biblioteca.html">Biblioteca</a>
+      <a href="juegos.html">Juegos</a>
+    </nav>
+  </section>
+
+  <main>
+    <section class="carousel-section" aria-label="Galería de imágenes de tradiciones">
+      <div class="carousel-wrapper">
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Imágenes de tradiciones">
+          <img class="carousel-slide active" src="img.tradiciones/1028.jpg" alt="Imagen de tradiciones 1" loading="lazy">
+          <img class="carousel-slide" src="img.tradiciones/cantu.jpg" alt="Imagen de tradiciones 2" loading="lazy">
+          <img class="carousel-slide" src="img.tradiciones/cantuña.jpg" alt="Imagen de tradiciones 3" loading="lazy">
+          <img class="carousel-slide" src="img.tradiciones/cura.jpg" alt="Imagen de tradiciones 4" loading="lazy">
+          <img class="carousel-slide" src="Poster/padre almeida.jpg" alt="Imagen de tradiciones 5" loading="lazy">
+        </div>
+
+        <div class="carousel-text">
+          <h3>¡Bienvenidos al Espacio Mágico de la Lectura Virtual!</h3>
+          <p>Este espacio ha sido creado para descubrir historias, fortalecer nuestra identidad cultural y despertar el amor por la lectura.</p>
+          <p>Nuestro objetivo es despertar el amor por la lectura, fortalecer nuestra identidad cultural y acompañarte en un viaje lleno de creatividad, emoción y aprendizaje.</p>
+        </div>
+      </div>
+
+      <div class="carousel-indicators" id="carousel-indicators" aria-hidden="false"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Universidad Nacional de Loja - Vinculación con la Sociedad</p>
+    <p>Loja, Ecuador</p>
+    <p>Desarrollado por Hugo Piguave-Ruddy Ayala - 8vo ciclo - UNL-UEDL</p>
+    <p>Contacto: rodrigo.piguave@unl.edu.ec</p>
+    <p>Teléfono: 09-62571872</p>
+    <p>© Periodo Marzo - Agosto 2026</p>
+  </footer>
+
+  <script>
+  (function () {
+    const carousel = document.getElementById('carousel');
+    const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+    const indicatorsContainer = document.getElementById('carousel-indicators');
+    let current = 0;
+    const INTERVAL = 4000;
+    let timer = null;
+
+    slides.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'indicator';
+      btn.setAttribute('aria-label', 'Ir a la imagen ' + (i + 1));
+      btn.dataset.index = i;
+      if (i === 0) btn.classList.add('active');
+      indicatorsContainer.appendChild(btn);
+    });
+
+    const indicators = Array.from(indicatorsContainer.children);
+
+    function show(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      indicators.forEach((b, i) => b.classList.toggle('active', i === index));
+      current = index;
+    }
+
+    function next() { show((current + 1) % slides.length); }
+
+    function start() {
+      stop();
+      timer = setInterval(next, INTERVAL);
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', start);
+
+    indicatorsContainer.addEventListener('click', (e) => {
+      const b = e.target.closest('button.indicator');
+      if (!b) return;
+      show(Number(b.dataset.index));
+      stop(); start();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { show((current - 1 + slides.length) % slides.length); stop(); start(); }
+      else if (e.key === 'ArrowRight') { show((current + 1) % slides.length); stop(); start(); }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else start();
+    });
+
+    start();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* juegos.css — estilos específicos para la página de juegos */
+
+/* Reusa las mismas clases visuales de biblioteca.css (video-card, video-resena) para que el look sea idéntico. */
+
+/* Asegura que los placeholders se vean centrados y el enlace de "Jugar" sea botón */
+/* Header */
+header {
+    background: linear-gradient(135deg, #f3a8ac 0%, #b8b8b8 70%, #8f9599 100%);
+    padding: 20px;
+    border: none;
+    }
+.header-title {
+    text-align: center;
+}
+
+.game-placeholder a {
+  display:inline-block;
+  padding:10px 14px;
+  background: linear-gradient(135deg,#4D6F8C,#2E5F84);
+  color:#fff;
+  border-radius:8px;
+  text-decoration:none;
+}
+.game-placeholder a:hover{
+  opacity:0.95;
+  transform:translateY(-1px);
+}
+
+/* Ajustes menores para que las tarjetas mantengan la misma altura visual del sitio */
+.card-inner {
+  min-height: 300px; /* reduce ligeramente si es necesario */
+}
+
+/* Si quieres que un juego se ejecute embebido (iframe) en la tarjeta,
+   puedes añadir reglas para que .game-iframe ocupe el espacio. Ejemplo: */
+.game-iframe{
+  width:100%;
+  height:240px;
+  border:0;
+  background:#000;
+}
+@media (max-width:900px){
+  .game-iframe{ height:180px; }
+}
+

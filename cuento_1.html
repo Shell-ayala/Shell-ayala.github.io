@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Leyenda del Padre Almeida — Biblioteca</title>
+  <link rel="stylesheet" href="biblioteca.css" />
+  <style>
+    /* Pequeños estilos locales para layout de la página del cuento */
+    .cuento-container{ max-width:1000px; margin:28px auto; padding:18px; }
+    .cuento-header{ display:flex; gap:18px; align-items:center; margin-bottom:18px; }
+    .cuento-header h1{ margin:0; font-size:1.6rem; }
+    .media-row{ display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:start; margin-bottom:18px; }
+    .texto-cuento{ background:#fff; padding:16px; border-radius:10px; box-shadow:0 6px 16px rgba(0,0,0,0.06); max-height:720px; overflow:auto; }
+    .media-panel{ background:linear-gradient(180deg,#ffffff,#fbfbfb); padding:12px; border-radius:10px; box-shadow:0 6px 16px rgba(0,0,0,0.06); }
+    .media-panel h3{ margin:6px 0 10px; font-size:1rem; }
+    .back-link{ display:inline-block; margin-bottom:12px; text-decoration:none; color:var(--azul-oscuro); font-weight:700; }
+
+    /* Botones estilo folleto */
+    .folleto-actions{ display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+    .btn{ display:inline-block; padding:8px 12px; background: linear-gradient(135deg,#4D6F8C,#2E5F84); color:#fff; border-radius:8px; text-decoration:none; font-weight:700; }
+    .btn.secondary{ background: linear-gradient(135deg,#c42b2b,#e66b6b); } /* variante si la quieres */
+    .btn:focus{ outline:3px solid rgba(77,111,140,0.18); outline-offset:2px; }
+
+    /* Descargas dentro del panel: mostrar como botones (column on mobile) */
+    .download-links{ margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; }
+    @media (max-width:480px){ .download-links{ flex-direction:column; } }
+
+    .folleto-frame { width:100%; height:640px; border:0; border-radius:8px; background:#f4f6f8; display:block; }
+    .folleto-actions { display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+    .btn.small{ padding:6px 10px; font-size:0.95rem; }
+
+    @media (max-width:900px){ .media-row{ grid-template-columns: 1fr; } .folleto-frame { height:420px; } }
+
+    /* Mensaje fallback si el embed no carga */
+    .embed-fallback { display:none; margin-top:10px; color:#b71c1c; font-weight:700; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <a class="header-logo header-logo-left" href="inicio.html" aria-label="Inicio">
+        <img src="img/logo unl.png" alt="Logo UNL" loading="lazy" />
+      </a>
+      <div class="header-title" role="banner">
+        <h1>La Leyenda del Padre Almeida</h1>
+        <h2>Cuentos de nuestra comunidad</h2>
+      </div>
+      <a class="header-logo header-logo-right" href="#" aria-label="Institución Cristo Salvador">
+        <img src="img/logo Cristo Salvador.png" alt="Logo Cristo Salvador" loading="lazy" />
+      </a>
+    </div>
+  </header>
+
+  <nav class="menu-section">
+    <nav class="menu" aria-label="Menú principal">
+      <a href="inicio.html">Inicio</a>
+      <a href="nuestra_comunidad.html">Nuestra Comunidad</a>
+      <a href="biblioteca.html">Biblioteca</a>
+      <a href="juegos.html">Juegos</a>
+    </nav>
+  </nav>
+
+  <main class="cuento-container">
+    <a class="back-link" href="biblioteca.html">← Volver a la Biblioteca</a>
+
+    <div class="media-row">
+      <!-- Área del folleto: ahora embebe Heyzine -->
+      <section class="texto-cuento" aria-labelledby="texto-title">
+        <h2 id="texto-title">Folleto digital — La Leyenda del Padre Almeida</h2>
+
+
+        <!-- Embed Heyzine (iframe). Sustituye HEYZINE_EMBED_URL por tu enlace compartido de Heyzine -->
+        <!-- Ejemplo de URL de embed: https://view.heyzine.com/flip-book/XXXXXXXX/ (revisa tu código de compartición en Heyzine) -->
+        <iframe id="heyzine-iframe" class="folleto-frame" src="https://heyzine.com/flip-book/63f089aa5f.html" title="Folleto digital — La Leyenda del Padre Almeida" loading="lazy" allowfullscreen></iframe>
+
+        <div id="embed-fallback" class="embed-fallback">
+          El visor embebido no pudo cargarse. Usa el botón "Abrir folleto en Heyzine" para verlo en otra pestaña.
+        </div>
+
+      </section>
+
+      <aside class="media-panel" aria-labelledby="media-title">
+        <h3 id="media-title">Medios del cuento</h3>
+
+        <!-- Reproductor de audio -->
+        <div>
+          <h4>Audio (narración)</h4>
+          <audio controls preload="metadata" style="width:100%;">
+            <source src="Cuentos/Leyenda Padre Almeida-audio.mp3" type="audio/mpeg" />
+            Tu navegador no soporta el audio.
+          </audio>
+        </div>
+
+        <!-- Reproductor de video -->
+        <div style="margin-top:14px;">
+          <h4>Video cuento</h4>
+          <video controls preload="metadata" poster="Poster/padre almeida.jpg" style="width:100%; aspect-ratio:16/9; background:#000;">
+            <source src="Cuentos/El padre almeida_2026.mp4" type="video/mp4" />
+            Tu navegador no soporta el video.
+          </video>
+        </div>
+
+        <!-- Descargas: botones igual que en el área del folleto -->
+        <div class="download-links" aria-label="Enlaces de descarga">
+          <a class="btn small" href="Cuentos/El padre almeida_2026.mp4" download>Descargar video</a>
+          <a class="btn small" href="Cuentos/Leyenda Padre Almeida-audio.mp3" download>Descargar audio</a>
+        </div>
+
+      </aside>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Universidad Nacional de Loja - Vinculación con la Sociedad</p>
+    <p>Loja, Ecuador</p>
+    <p>Desarrollado por Hugo Piguave-Ruddy Ayala - 8vo ciclo - UNL-UEDL</p>
+    <p>Contacto: rodrigo.piguave@unl.edu.ec</p>
+    <p>Teléfono: 09-62571872</p>
+    <p>© Periodo Marzo - Agosto 2026</p>
+  </footer>
+
+  <script>
+    // Reemplaza HEYZINE_URL y HEYZINE_EMBED_URL en el HTML:
+    // - HEYZINE_URL: enlace público que abre el flipbook en Heyzine (por ejemplo https://heyzine.com/view/...)
+    // - HEYZINE_EMBED_URL: URL que permite embebido (Heyzine proporciona un código de compartición o 'view' URL).
+    // Si el iframe falla a cargar (bloqueo o política), mostramos un mensaje de fallback.
+
+    (function(){
+      const iframe = document.getElementById('heyzine-iframe');
+      const fallback = document.getElementById('embed-fallback');
+
+      // Tiempo para considerar que el embed no cargó (ms)
+      const timeout = 2500;
+      let timer = setTimeout(()=> {
+        // si el iframe está vacío o no tiene contenido visible, mostramos fallback
+        try {
+          const doc = iframe.contentDocument || iframe.contentWindow.document;
+          if (!doc || doc.body.children.length === 0) {
+            fallback.style.display = 'block';
+          }
+        } catch(e){
+          // cross-origin o bloqueo: mostrar fallback
+          fallback.style.display = 'block';
+        }
+      }, timeout);
+
+      iframe.addEventListener('load', function(){
+        clearTimeout(timer);
+        // Intentamos ocultar el fallback si carga correctamente
+        try { fallback.style.display = 'none'; } catch(e){}
+      });
+
+      iframe.addEventListener('error', function(){
+        clearTimeout(timer);
+        fallback.style.display = 'block';
+      });
+    })();
+  </script>
+</body>
+</html>

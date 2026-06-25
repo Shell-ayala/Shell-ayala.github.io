@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sopa de letras — Leyenda del Padre Almeida</title>
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#ffffffcc; /* card con ligera transparencia para ver fondo */
+    --accent:#2E5F84;
+    --found:#2a9d52;
+    --danger:#c42b2b;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    color:#111;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:18px;
+    min-height:100vh;
+
+    /* Fondo: degradado suave */
+    background: linear-gradient(135deg, #fff8fb 0%, #eef7ff 40%, #fffaf0 100%);
+    position:relative;
+    overflow:auto;
+  }
+
+  /* Capa decorativa SVG (ondas / formas suaves) */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="%23ffdede" /><stop offset="0.5" stop-color="%23fff2d6" /><stop offset="1" stop-color="%23e6f6ff" /></linearGradient></defs><rect width="1600" height="900" fill="url(%23g)" opacity="0.35"/><g opacity="0.12" fill="%23344d5b"><ellipse cx="200" cy="160" rx="260" ry="120"/><ellipse cx="1400" cy="760" rx="320" ry="150"/></g></svg>');
+    background-repeat:no-repeat;
+    background-position: top left;
+    background-size: cover;
+    opacity:0.95;
+    mix-blend-mode: screen;
+  }
+
+  .wrap{width:100%;max-width:1100px;z-index:1}
+  .card{
+    background: var(--card);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 14px 34px rgba(20,30,45,0.12);
+    border:1px solid rgba(0,0,0,0.06);
+    position:relative;
+    overflow:visible;
+  }
+
+  header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  header h1{margin:0;color:var(--accent);font-size:1.25rem}
+  .intro{color:#444;margin-top:6px;font-size:0.95rem}
+
+  .controls{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .btn{background:linear-gradient(135deg,#4D6F8C,var(--accent));color:white;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(77,111,140,0.12)}
+
+  .layout{display:grid;grid-template-columns: 1fr 300px; gap:18px;margin-top:14px}
+  @media (max-width:920px){ .layout{grid-template-columns:1fr 1fr} }
+  @media (max-width:720px){ .layout{grid-template-columns:1fr} }
+
+  .grid-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .grid{display:grid;gap:6px}
+  .cell{
+    width:48px;height:48px;border-radius:8px;
+    background:linear-gradient(180deg,#fff,#f1f3f6);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;cursor:pointer;user-select:none;border:1px solid rgba(0,0,0,0.04)
+  }
+
+  @media (max-width:700px){ .cell{width:40px;height:40px;font-size:16px} }
+
+  .cell.selected{background:linear-gradient(180deg,#ffd2a8,#ffd89b);outline:3px solid rgba(77,111,140,0.12)}
+  .cell.found{background:linear-gradient(180deg,#e6fbef,#ccf1df);color:var(--found);outline:2px solid rgba(42,157,82,0.12)}
+  .cell.hint{background:linear-gradient(180deg,#fff7f7,#fff0f0);color:var(--danger)}
+
+  .side{display:flex;flex-direction:column;gap:12px}
+  .words-list{background:#ffffffdd;padding:12px;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+  .words-list h3{margin:0 0 8px 0;font-size:1rem;color:#222}
+  .word{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:6px}
+  .word.found{text-decoration:line-through;color:var(--found);font-weight:700}
+  .chip{background:#eef3f7;padding:6px 10px;border-radius:999px;color:var(--accent);font-weight:700}
+  .msg{background:linear-gradient(180deg,#e8fbf0,#d6f2e1);padding:10px;border-radius:8px;color:#06421a;font-weight:700}
+  .msg.fail{background:linear-gradient(180deg,#ffecec,#ffd9d9);color:var(--danger)}
+  .small{font-size:0.9rem;color:#666}
+</style>
+</head>
+<body>
+  <div class="wrap card" id="app">
+    <header>
+      <div>
+        <h1>Sopa de letras — La Leyenda del Padre Almeida</h1>
+        <div class="small">Encuentra las palabras relacionadas con la leyenda. Selecciona arrastrando o tocando las letras.</div>
+      </div>
+      <div style="margin-left:auto" class="small">Juego educativo</div>
+    </header>
+
+    <div class="controls">
+      <button class="btn" id="newBtn">Generar tablero</button>
+      <button class="btn ghost" id="showBtn">Mostrar solución</button>
+      <button class="btn ghost" id="sizeBtn">Tamaño: 13×13</button>
+    </div>
+
+    <div class="layout" style="margin-top:12px">
+      <div class="grid-wrap">
+        <div id="gridContainer" class="grid" role="grid" aria-label="Sopa de letras"></div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+          <div class="chip" id="foundCount">0</div>
+          <div class="small">Palabras encontradas</div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="words-list" aria-live="polite">
+          <h3>Palabras a encontrar</h3>
+          <div id="wordsList"></div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="chip" id="sizeChip">13×13</div>
+          <div class="chip" id="wordsChip">15 palabras</div>
+        </div>
+
+        <div id="messageArea" style="min-height:48px"></div>
+
+        <div class="small">Consejo: arrastra para seleccionar o haz clic en inicio y final.</div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // Lista de palabras (MAYÚSCULAS, sin espacios)
+  const WORDS = [
+    "PADRE","ALMEIDA","IGLESIA","FIESTAS","GALLO","LIBRO","MEDALLON",
+    "LLAVE","CRISTO","MUERTE","DAMA","QUITO","LEYENDA","COFRE","ALTAR"
+  ];
+
+  const DIRS = [[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+  let GRID_SIZE = 13;
+  let grid = [];
+  let placements = [];
+  let foundWords = new Set();
+
+  const gridContainer = document.getElementById('gridContainer');
+  const wordsListEl = document.getElementById('wordsList');
+  const foundCountEl = document.getElementById('foundCount');
+  const messageArea = document.getElementById('messageArea');
+  const sizeBtn = document.getElementById('sizeBtn');
+  const sizeChip = document.getElementById('sizeChip');
+  const wordsChip = document.getElementById('wordsChip');
+
+  let selecting = false;
+  let selStart = null;
+  let tentativeCells = [];
+
+  function randInt(n){ return Math.floor(Math.random()*n); }
+  function randLetter(){ const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ"; return A.charAt(randInt(26)); }
+
+  function createEmpty(n){
+    const g = new Array(n);
+    for(let r=0;r<n;r++){ g[r]=new Array(n); for(let c=0;c<n;c++) g[r][c]=''; }
+    return g;
+  }
+
+  function attemptPlace(words, n){
+    const g = createEmpty(n);
+    const used = [];
+    const sorted = [...words].sort((a,b)=>b.length - a.length);
+    for(const w of sorted){
+      let placed=false;
+      for(let tries=0;tries<500 && !placed;tries++){
+        const dir = DIRS[randInt(DIRS.length)];
+        const dr = dir[0], dc = dir[1];
+        const r0 = randInt(n), c0 = randInt(n);
+        const rEnd = r0 + dr*(w.length-1), cEnd = c0 + dc*(w.length-1);
+        if(rEnd<0||rEnd>=n||cEnd<0||cEnd>=n) continue;
+        let ok=true;
+        for(let i=0;i<w.length;i++){
+          const rr=r0+dr*i, cc=c0+dc*i;
+          if(g[rr][cc]!=='' && g[rr][cc] !== w[i]) { ok=false; break; }
+        }
+        if(!ok) continue;
+        const coords=[];
+        for(let i=0;i<w.length;i++){
+          const rr=r0+dr*i, cc=c0+dc*i;
+          g[rr][cc] = w[i];
+          coords.push({r:rr,c:cc});
+        }
+        used.push({word:w, coords});
+        placed=true;
+      }
+      if(!placed) return null;
+    }
+    for(let rr=0;rr<n;rr++) for(let cc=0;cc<n;cc++) if(g[rr][cc]==='') g[rr][cc]=randLetter();
+    return {grid:g, placements:used};
+  }
+
+  function generate(){
+    let res=null;
+    let attempts=0;
+    while(!res && attempts<40){
+      res = attemptPlace(WORDS, GRID_SIZE);
+      attempts++;
+    }
+    if(!res){
+      console.error('No se pudo generar tablero (intenta aumentar tamaño).');
+      messageArea.innerHTML = '<div class="msg fail">No se pudo generar el tablero — prueba otro tamaño.</div>';
+      return;
+    }
+    grid = res.grid;
+    placements = res.placements;
+    foundWords = new Set();
+    renderGrid();
+    renderWordList();
+    foundCountEl.textContent = '0';
+    messageArea.innerHTML = '';
+  }
+
+  function renderGrid(){
+    gridContainer.innerHTML = '';
+    gridContainer.style.gridTemplateColumns = `repeat(${GRID_SIZE}, auto)`;
+    for(let r=0;r<GRID_SIZE;r++){
+      for(let c=0;c<GRID_SIZE;c++){
+        const div = document.createElement('div');
+        div.className = 'cell';
+        div.dataset.r = r; div.dataset.c = c;
+        div.tabIndex = 0;
+        div.textContent = grid[r][c];
+        div.addEventListener('pointerdown', onPointerDown);
+        div.addEventListener('pointerenter', onPointerEnter);
+        div.addEventListener('pointerup', onPointerUp);
+        div.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') simulateClickCell(r,c); });
+        gridContainer.appendChild(div);
+      }
+    }
+    document.addEventListener('pointerup', ()=> { if(selecting) finalizeSelection(); });
+  }
+
+  function renderWordList(){
+    wordsListEl.innerHTML = '';
+    for(const w of WORDS){
+      const el = document.createElement('div');
+      el.className = 'word';
+      el.dataset.word = w;
+      el.textContent = w;
+      wordsListEl.appendChild(el);
+    }
+    wordsChip.textContent = WORDS.length + ' palabras';
+    sizeChip.textContent = GRID_SIZE + '×' + GRID_SIZE;
+    sizeBtn.textContent = 'Tamaño: ' + GRID_SIZE + '×' + GRID_SIZE;
+  }
+
+  function onPointerDown(e){
+    e.preventDefault();
+    selecting = true;
+    const el = e.currentTarget;
+    const r = parseInt(el.dataset.r,10), c = parseInt(el.dataset.c,10);
+    selStart = {r,c};
+    clearTentative();
+    addTentative(r,c);
+  }
+  function onPointerEnter(e){
+    if(!selecting) return;
+    const el = e.currentTarget;
+    const r = parseInt(el.dataset.r,10), c = parseInt(el.dataset.c,10);
+    updateTentative(selStart, {r,c});
+  }
+  function onPointerUp(e){
+    if(selecting) finalizeSelection();
+  }
+
+  function simulateClickCell(r,c){
+    selStart={r,c}; clearTentative(); addTentative(r,c); finalizeSelection();
+  }
+
+  function clearTentative(){
+    tentativeCells = [];
+    document.querySelectorAll('.cell.selected').forEach(x=>x.classList.remove('selected'));
+  }
+  function addTentative(r,c){
+    tentativeCells.push({r,c});
+    const el = getCellEl(r,c); if(el) el.classList.add('selected');
+  }
+
+  function updateTentative(start,end){
+    clearTentative();
+    const dr = end.r - start.r, dc = end.c - start.c;
+    const steps = Math.max(Math.abs(dr), Math.abs(dc));
+    const stepR = steps===0?0:dr/steps;
+    const stepC = steps===0?0:dc/steps;
+    const sR = Math.round(stepR), sC = Math.round(stepC);
+    for(let i=0;i<=steps;i++){
+      const rr = start.r + sR*i, cc = start.c + sC*i;
+      if(rr<0||rr>=GRID_SIZE||cc<0||cc>=GRID_SIZE) break;
+      addTentative(rr,cc);
+    }
+  }
+
+  function getCellEl(r,c){ return gridContainer.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`); }
+
+  function finalizeSelection(){
+    selecting = false;
+    if(!selStart || tentativeCells.length===0){ clearTentative(); return; }
+    const letters = tentativeCells.map(p=>grid[p.r][p.c]).join('');
+    const rev = letters.split('').reverse().join('');
+    const candidate = WORDS.find(w => (!foundWords.has(w)) && (w === letters || w === rev));
+    if(candidate){
+      foundWords.add(candidate);
+      tentativeCells.forEach(p=> { const el=getCellEl(p.r,p.c); if(el){ el.classList.remove('selected'); el.classList.add('found'); }});
+      const wEl = wordsListEl.querySelector(`.word[data-word="${candidate}"]`);
+      if(wEl) wEl.classList.add('found');
+      foundCountEl.textContent = foundWords.size;
+      messageArea.innerHTML = `<div class="msg">¡Encontraste "${candidate}"!</div>`;
+      setTimeout(()=> messageArea.innerHTML='',1200);
+      if(foundWords.size === WORDS.length) messageArea.innerHTML = `<div class="msg">¡Felicidades! Encontraste todas las palabras.</div>`;
+    } else {
+      tentativeCells.forEach(p=> { const el=getCellEl(p.r,p.c); if(el) el.classList.add('hint'); });
+      messageArea.innerHTML = `<div class="msg fail">No coincide con ninguna palabra.</div>`;
+      setTimeout(()=> {
+        tentativeCells.forEach(p=> { const el=getCellEl(p.r,p.c); if(el) el.classList.remove('hint'); });
+        messageArea.innerHTML = '';
+      }, 800);
+      setTimeout(()=> clearTentative(), 200);
+    }
+    selStart = null; tentativeCells = [];
+  }
+
+  function revealSolution(){
+    placements.forEach(pl=>{
+      pl.coords.forEach(p=>{
+        const el = getCellEl(p.r,p.c);
+        if(el) el.classList.add('found');
+      });
+      const wEl = wordsListEl.querySelector(`.word[data-word="${pl.word}"]`);
+      if(wEl) wEl.classList.add('found');
+      foundWords.add(pl.word);
+    });
+    foundCountEl.textContent = foundWords.size;
+    messageArea.innerHTML = `<div class="msg">Solución mostrada.</div>`;
+  }
+
+  document.getElementById('newBtn').addEventListener('click', ()=> generate());
+  document.getElementById('showBtn').addEventListener('click', ()=> revealSolution());
+  const sizes = [11,13,15];
+  sizeBtn.addEventListener('click', ()=>{
+    const idx = sizes.indexOf(GRID_SIZE);
+    GRID_SIZE = sizes[(idx+1) % sizes.length];
+    sizeChip.textContent = GRID_SIZE + '×' + GRID_SIZE;
+    generate();
+  });
+
+  generate();
+
+})();
+</script>
+</body>
+</html>

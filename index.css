@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rojo-pantone: #EE9296;
+    --rojo-pantone-claro: #F8DDE0;
+    --azul-oscuro: #4D6F8C;
+    --azul-claro: #DCE8F1;
+    --gris-medio: #A7B0B8;
+    --gris-claro: #F4F6F8;
+    --gris-oscuro: #5F6B74;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f1f1f1 0%, #d7d7d7 100%);
+    padding: 0;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #f3a8ac 0%, #b8b8b8 70%, #8f9599 100%);
+    padding: 20px;
+    border: none;
+}
+
+.menu-section {
+    margin: 0;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #f1b2b5 0%, #c8c8c8 80%, #9fa4a8 100%);
+    border: none;
+    text-align: center;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 0;
+    flex-wrap: wrap;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-logo img {
+    max-height: 110px;
+}
+
+.header-title {
+    text-align: center;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rojo-pantone), var(--azul-oscuro));
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(77, 111, 140, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(77, 111, 140, 0.25);
+}
+
+/* Main visible ahora */
+main {
+    display: block;
+}
+
+/* Carousel section */
+.carousel-section {
+    padding: 25px 20px 35px;
+    background: linear-gradient(135deg, #f2b8bb 0%, #c8c8c8 75%, #a3a8ac 100%);
+}
+
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Carousel container */
+.carousel {
+    position: relative;
+    width: min(46vw, 520px);
+    min-width: 300px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    /* color de fondo para las barras cuando la imagen no llena todo (letterbox) */
+    background-color: var(--gris-claro);
+}
+
+/* Slides: mostrar la imagen completa sin recortar */
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;        /* <- mostrar imagen completa (sin recortar) */
+    object-position: center;    /* <- centrar la imagen dentro del recuadro */
+    opacity: 0;
+    transition: opacity 1s ease;
+    pointer-events: none;
+    transform-origin: center;
+    display: block;
+    background-color: transparent;
+    padding: 6px; /* opcional: pequeño espacio interior */
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Text panel next to carousel */
+.carousel-text {
+    flex: 1;
+    min-width: 260px;
+    max-width: 420px;
+    padding: 20px;
+
+    /* Centrado del contenido textual */
+    text-align: center;          /* centra h3 y p horizontalmente */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-text h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #4D6F8C;
+    line-height: 1.1;
+    /* opcional: mejorar visibilidad del emoji */
+    word-break: break-word;
+}
+
+.carousel-text p {
+    font-size: 1.05rem;
+    color: #333;
+    margin-top: 8px;
+}
+
+/* Indicators */
+.carousel-indicators {
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin-top:14px;
+}
+.carousel-indicators .indicator{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    border:none;
+    background: rgba(255,255,255,0.5);
+    cursor:pointer;
+    transition: background .18s, transform .18s;
+}
+.carousel-indicators .indicator:hover{ transform: scale(1.15); }
+.carousel-indicators .indicator.active{ background: rgba(0,0,0,0.7); }
+
+/* Footer */
+footer {
+    margin-top: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f3a8ac 0%, #b8b8b8 70%, #8f9599 100%);
+    border: none;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .carousel-wrapper { gap: 16px; }
+    .carousel { width: 80vw; min-width: 260px; }
+    .carousel-text { max-width: 100%; padding: 14px; }
+}
+@media (max-width: 480px) {
+    .carousel-wrapper { flex-direction: column; }
+    .header-top { flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+}
