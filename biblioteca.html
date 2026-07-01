@@ -1,124 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Biblioteca — Cuentos de nuestra comunidad</title>
-  <link rel="stylesheet" href="biblioteca.css" />
-</head>
-<body>
-  <header>
-    <div class="header-top">
-      <a class="header-logo header-logo-left" href="index.html" aria-label="Inicio">
-        <img src="img/logo unl.png" alt="Logo de la Universidad Nacional de Loja" loading="lazy" />
-      </a>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Biblioteca — Cuentos de nuestra comunidad</title>
+        <link rel="stylesheet" href="biblioteca.css" />
+        <style>
+            .video-card {
+                display: flex;
+                flex-direction: column;
+            }
 
-      <div class="header-title" role="banner">
-        <h1>Cuentos de nuestra comunidad</h1>
-        <h2>Carrera de Pedagogía de las Ciencias Experimentales — Informática</h2>
-      </div>
+            /* Miniatura estática — sin click, sin ícono de play */
+            .video-thumb {
+                aspect-ratio: 16 / 9;
+                overflow: hidden;
+                background: #000;
+                flex-shrink: 0;
+            }
+            .video-thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+                cursor: default; /* quita el cursor de mano */
+                pointer-events: none; /* desactiva cualquier interacción */
+            }
 
-      <a class="header-logo header-logo-right" href="#" aria-label="Institución Cristo Salvador">
-        <img src="img/logo Cristo Salvador.png" alt="Logo de Cristo Salvador" loading="lazy" />
-      </a>
-    </div>
-  </header>
+            /* Cuerpo de la tarjeta */
+            .video-card-body {
+                padding: 12px 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                flex: 1;
+            }
+            .video-card-desc {
+                font-size: 0.88rem;
+                color: #555;
+                line-height: 1.45;
+            }
 
-  <section class="menu-section">
-    <nav class="menu" aria-label="Menú principal">
-      <a href="index.html">Inicio</a>
-      <a href="nuestra_comunidad.html">Nuestra Comunidad</a>
-      <a href="biblioteca.html" class="active">Biblioteca</a>
-      <a href="juegos.html">Juegos</a>
-    </nav>
-  </section>
+            /* Botones */
+            .video-card-actions {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-top: auto;
+                padding-top: 8px;
+            }
+            .btn-ver-video {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 9px 16px;
+                background: linear-gradient(135deg, #1b5e20, #2e7d32);
+                color: #fff;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 0.88rem;
+                box-shadow: 0 4px 10px rgba(27, 94, 32, 0.25);
+                transition:
+                    transform 0.18s ease,
+                    opacity 0.18s ease;
+                flex: 1;
+                justify-content: center;
+            }
+            .btn-ver-video:hover {
+                transform: translateY(-2px);
+                opacity: 0.9;
+            }
+            .btn-ver-cuento {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 9px 14px;
+                background: transparent;
+                color: #1b5e20;
+                border: 2px solid #1b5e20;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 0.88rem;
+                transition:
+                    background 0.18s ease,
+                    color 0.18s ease;
+                flex: 1;
+                justify-content: center;
+            }
+            .btn-ver-cuento:hover {
+                background: #1b5e20;
+                color: #fff;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- ── Header ─────────────────────────────────────────── -->
+        <header>
+            <div class="header-top">
+                <a
+                    class="header-logo header-logo-left"
+                    href="index.html"
+                    aria-label="Inicio"
+                >
+                    <img
+                        src="img/logo unl.png"
+                        alt="Logo de la Universidad Nacional de Loja"
+                        loading="lazy"
+                    />
+                </a>
+                <div class="header-title" role="banner">
+                    <h1>Cuentos de nuestra comunidad</h1>
+                    <h2>
+                        Carrera de Pedagogía de las Ciencias Experimentales —
+                        Informática
+                    </h2>
+                </div>
+                <a
+                    class="header-logo header-logo-right"
+                    href="#"
+                    aria-label="Institución Cristo Salvador"
+                >
+                    <img
+                        src="img/logo Cristo Salvador.png"
+                        alt="Logo de Cristo Salvador"
+                        loading="lazy"
+                    />
+                </a>
+            </div>
+        </header>
 
-  <main class="content-page">
-    <section class="page-hero" aria-labelledby="hero-title">
-      <h2 id="hero-title">Biblioteca</h2>
-      <p>Espacio de conocimiento, lectura y formación para la comunidad universitaria.</p>
-    </section>
+        <!-- ── Menú ───────────────────────────────────────────── -->
+        <section class="menu-section">
+            <nav class="menu" aria-label="Menú principal">
+                <a href="index.html">Inicio</a>
+                <a href="nuestra_comunidad.html">Nuestra Comunidad</a>
+                <a href="biblioteca.html" class="active">Biblioteca</a>
+                <a href="juegos.html">Juegos</a>
+            </nav>
+        </section>
 
-    <section class="videos-section" aria-label="Sección de videos">
-      <div class="main-videos">
-        <article class="video-card" aria-labelledby="v1-title">
-          <h3 id="v1-title"><a href="cuento_1.html" class="video-link">La Leyenda del Padre Almeida</a></h3>
-          <video controls preload="metadata" poster="Poster/padre almeida.jpg">
-            <source src="cuentos/El padre almeida_2026.mp4" type="video/mp4" />
-            Tu navegador no soporta el elemento de video.
-          </video>
-         
-        </article>
+        <!-- ── Contenido ──────────────────────────────────────── -->
+        <main class="content-page">
+            <section class="page-hero" aria-labelledby="hero-title">
+                <h2 id="hero-title">Biblioteca</h2>
+                <p>
+                    Espacio de conocimiento, lectura y formación para la
+                    comunidad universitaria.
+                </p>
+            </section>
 
-        <article class="video-card" aria-labelledby="v2-title">
-          <!-- enlace actualizado a cuento_2.html -->
-          <h3 id="v2-title"><a href="cuento_2.html" class="video-link">La Leyenda de Cantuña</a></h3>
-          <video controls preload="metadata" poster="Poster/cantuña.jpg">
-            <source src="cuentos/La leyenda de cantuña.mp4" type="video/mp4" />
-            Tu navegador no soporta el elemento de video.
-          </video>
-    
-        </article>
-      </div>
+            <section class="videos-section" aria-label="Sección de videos">
+                <!-- Fila principal: 2 cuentos con página propia -->
+                <div class="main-videos">
+                    <!-- Cuento 1 -->
+                    <article class="video-card" aria-labelledby="v1-title">
+                        <h3 id="v1-title">La Leyenda del Padre Almeida</h3>
+                        <div class="video-thumb">
+                            <img
+                                src="Poster/padre almeida.jpg"
+                                alt="Poster La Leyenda del Padre Almeida"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="video-card-body">
+                            <p class="video-card-desc">
+                                Una de las leyendas más populares del Ecuador
+                                sobre un sacerdote que escapó de su convento
+                                para disfrutar de la vida nocturna de Quito.
+                            </p>
+                            <div class="video-card-actions">
+                                <a href="cuento_1.html" class="btn-ver-cuento"
+                                    >📖 Leer Cuento</a
+                                >
+                            </div>
+                        </div>
+                    </article>
 
-      <div class="videos-grid">
-        <article class="video-card" aria-labelledby="v3-title">
-          <h3 id="v3-title">La Fiesta de la Chonta</h3>
-          <video controls preload="metadata" poster="Poster/chonta.png">
-            <source src="Cuentos/La fiesta de la Chonta (2).mp4" type="video/mp4" />
-          </video>
-        </article>
+                    <!-- Cuento 2 -->
+                    <article class="video-card" aria-labelledby="v2-title">
+                        <h3 id="v2-title">La Leyenda de Cantuña</h3>
+                        <div class="video-thumb">
+                            <img
+                                src="Poster/cantuña.jpg"
+                                alt="Poster La Leyenda de Cantuña"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="video-card-body">
+                            <p class="video-card-desc">
+                                La historia del indígena Cantuña, quien hizo un
+                                trato con el diablo para construir el atrio de
+                                la Iglesia de San Francisco en Quito.
+                            </p>
+                            <div class="video-card-actions">
+                                <a href="cuento_2.html" class="btn-ver-cuento"
+                                    >📖 Leer Cuento</a
+                                >
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- /.main-videos -->
 
-        <article class="video-card" aria-labelledby="v4-title">
-          <h3 id="v4-title">Leyenda de Los Gagones</h3>
-          <video controls preload="metadata" poster="Poster/gagones.png">
-            <source src="Cuentos/LEYENDA LOS GAGONES.mp4" type="video/mp4" />
-          </video>
-        
-        </article>
+                <!-- Grilla secundaria: 6 cuentos -->
+                <div class="videos-grid">
+                    <!-- Cuento 3 -->
+                    <article class="video-card" aria-labelledby="v3-title">
+                        <h3 id="v3-title">La Fiesta de la Chonta</h3>
+                        <div class="video-thumb">
+                            <img
+                                src="Poster/chonta.png"
+                                alt="Poster La Fiesta de la Chonta"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-actions">
+                                <a
+                                    href="https://drive.google.com/file/d/1ZDwdchB_WrTrcoIrD7aU5GmpgPLLTZsb/view?usp=sharing"
+                                    class="btn-ver-video"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >▶ Ver Video</a
+                                >
+                            </div>
+                        </div>
+                    </article>
 
-        <article class="video-card" aria-labelledby="v5-title">
-          <h3 id="v5-title">El camino de los ahorcados</h3>
-          <video controls preload="metadata" poster="Poster/ahorcados.jpg">
-            <source src="Cuentos/Video-El Camino de los Ahorcados.mp4" type="video/mp4" />
-          </video>
-        
-        </article>
+                    <!-- Cuento 4 -->
+                    <article class="video-card" aria-labelledby="v4-title">
+                        <h3 id="v4-title">Leyenda de Los Gagones</h3>
+                        <div class="video-thumb">
+                            <img
+                                src="Poster/gagones.png"
+                                alt="Poster Leyenda de Los Gagones"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-actions">
+                                <a
+                                    href="https://drive.google.com/file/d/1VU321e0yWki3xeeqXUuLvf-jp9c5_JkV/view?usp=sharing"
+                                    class="btn-ver-video"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >▶ Ver Video</a
+                                >
+                            </div>
+                        </div>
+                    </article>
 
-        <article class="video-card" aria-labelledby="v6-title">
-          <h3 id="v6-title">El niño misterioso</h3>
-          <video controls preload="metadata" poster="Poster/el niño misterioso.png">
-            <source src="Cuentos/EL NIÑO MISTERIOSO.mp4" type="video/mp4" />
-          </video>
-          
-        </article>
+                    <!-- Cuento 5 -->
+                    <article class="video-card" aria-labelledby="v5-title">
+                        <h3 id="v5-title">El camino de los ahorcados</h3>
+                        <div class="video-thumb">
+                            <img
+                                src="Poster/ahorcados.jpg"
+                                alt="Poster El camino de los ahorcados"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-actions">
+                                <a
+                                    href="https://drive.google.com/file/d/19hHVM6sPMH0VOowcV3iQjUDEMSljU2tS/view?usp=sharing"
+                                    class="btn-ver-video"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >▶ Ver Video</a
+                                >
+                            </div>
+                        </div>
+                    </article>
 
-        <article class="video-card" aria-labelledby="v7-title">
-          <h3 id="v7-title">La leyenda de la cruz del Ilalo</h3>
-          <video controls preload="metadata" poster="Poster/cruz del ilalo.png">
-            <source src="Cuentos/La cruz del ilalo.mp4" type="video/mp4" />
-          </video>
-      
-        </article>
+                    <!-- Cuento 6 -->
+                    <article class="video-card" aria-labelledby="v6-title">
+                        <h3 id="v6-title">El niño misterioso</h3>
+                        <div class="video-thumb">
+                            <img
+                                src="Poster/el niño misterioso.png"
+                                alt="Poster El niño misterioso"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-actions">
+                                <a
+                                    href="https://drive.google.com/file/d/1yc57gka2PLOVnc3czCDSRf6C6lON6Lh9/view?usp=sharing"
+                                    class="btn-ver-video"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >▶ Ver Video</a
+                                >
+                            </div>
+                        </div>
+                    </article>
 
-        <article class="video-card" aria-labelledby="v8-title">
-          <h3 id="v8-title">El puente del diablo</h3>
-          <video controls preload="metadata" poster="Poster/el puente del diablo.png">
-            <source src="Cuentos/El puente del diablo.mp4" type="video/mp4" />
-          </video>
-         
-        </article>
-      </div>
-    </section>
-  </main>
+                    <!-- Cuento 7 -->
+                    <article class="video-card" aria-labelledby="v7-title">
+                        <h3 id="v7-title">La leyenda de la cruz del Ilalo</h3>
+                        <div class="video-thumb">
+                            <img
+                                src="Poster/cruz del ilalo.png"
+                                alt="Poster La leyenda de la cruz del Ilalo"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-actions">
+                                <a
+                                    href="https://drive.google.com/file/d/19tba7iQw83VhhAX2o_pU-hGN3DnluDKZ/view?usp=sharing"
+                                    class="btn-ver-video"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >▶ Ver Video</a
+                                >
+                            </div>
+                        </div>
+                    </article>
 
-  <footer>
-    <p>Universidad Nacional de Loja - Vinculación con la Sociedad</p>
-    <p>Loja, Ecuador</p>
-    <p>Desarrollado por Hugo Piguave - Ruddy Ayala • 8vo ciclo • UNL-UEDL</p>
-    <p>Contacto: <a href="mailto:rodrigo.piguave@unl.edu.ec">rodrigo.piguave@unl.edu.ec</a></p>
-    <p>Teléfono: 09-62571872</p>
-    <p>© Periodo Marzo - Agosto 2026</p>
-  </footer>
-</body>
+                    <!-- Cuento 8 -->
+                    <article class="video-card" aria-labelledby="v8-title">
+                        <h3 id="v8-title">El puente del diablo</h3>
+                        <div class="video-thumb">
+                            <img
+                                src="Poster/el puente del diablo.png"
+                                alt="Poster El puente del diablo"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="video-card-body">
+                            <div class="video-card-actions">
+                                <a
+                                    href="https://drive.google.com/file/d/1AFmZWNKv_sU5zQIaDFB-otBjV-KFwjOx/view?usp=sharing"
+                                    class="btn-ver-video"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >▶ Ver Video</a
+                                >
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- /.videos-grid -->
+            </section>
+        </main>
+
+        <!-- ── Footer ─────────────────────────────────────────── -->
+        <footer>
+            <p>Universidad Nacional de Loja - Vinculación con la Sociedad</p>
+            <p>Loja, Ecuador</p>
+            <p>
+                Desarrollado por Hugo Piguave - Ruddy Ayala • 8vo ciclo •
+                UNL-UEDL
+            </p>
+            <p>
+                Contacto:
+                <a href="mailto:rodrigo.piguave@unl.edu.ec"
+                    >rodrigo.piguave@unl.edu.ec</a
+                >
+            </p>
+            <p>Teléfono: 09-62571872</p>
+            <p>© Periodo Marzo - Agosto 2026</p>
+        </footer>
+    </body>
 </html>
